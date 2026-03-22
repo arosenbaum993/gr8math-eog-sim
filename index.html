@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Mathematics — EOG Practice Simulation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy:   #1a3a5c;
+    --teal:   #0f6e56;
+    --gold:   #b07000;
+    --red:    #8b1a1a;
+    --sky:    #e8f4f0;
+    --pale:   #f4f6f9;
+    --border: #dde3ed;
+    --text:   #1a1a2e;
+    --muted:  #5a6a7a;
+    --white:  #ffffff;
+    --FGR:    #0f6e56;
+    --PAR:    #1a3a5c;
+    --NR:     #b07000;
+    --GSR:    #8b1a1a;
+    --FGR-bg: #e8f4f0;
+    --PAR-bg: #e8eef8;
+    --NR-bg:  #fef8e8;
+    --GSR-bg: #fde8e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f4f8;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── SCREENS ─────────────────────────────────────── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── ENTRY SCREEN ────────────────────────────────── */
+  #entry-screen {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(160deg, #0d2540 0%, #1a3a5c 60%, #0f6e56 100%);
+  }
+  #entry-screen.active { display: flex; }
+
+  .entry-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+  }
+
+  .sim-logo {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+  .sim-logo .badge {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 0.7rem;
+  }
+  .sim-logo h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .sim-logo p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  .domain-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 1rem 0 1.6rem;
+  }
+  .domain-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+  .domain-pill.FGR { background: var(--FGR-bg); color: var(--FGR); }
+  .domain-pill.PAR { background: var(--PAR-bg); color: var(--PAR); }
+  .domain-pill.NR  { background: var(--NR-bg);  color: var(--NR);  }
+  .domain-pill.GSR { background: var(--GSR-bg); color: var(--GSR); }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--pale);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--navy);
+    background: white;
+  }
+
+  .info-box {
+    background: var(--pale);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin: 1.2rem 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .info-box strong { color: var(--text); }
+
+  .btn-start {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-start:hover { background: #0d2540; transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+
+  /* ── QUIZ SCREEN ─────────────────────────────────── */
+  #quiz-screen {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  #quiz-screen.active { display: flex; }
+
+  .quiz-header {
+    background: var(--navy);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 1rem;
+  }
+  .quiz-header .student-info {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  .quiz-header .student-info strong {
+    color: white;
+    opacity: 1;
+    font-size: 0.9rem;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .progress-label {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    font-family: 'DM Mono', monospace;
+  }
+  .progress-bar-outer {
+    width: 100%;
+    max-width: 300px;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: #4dd9ac;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .timer-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: 8px;
+    min-width: 64px;
+    text-align: center;
+  }
+  .timer-display.warn { background: rgba(220,80,80,0.3); color: #ff9999; }
+
+  .quiz-body {
+    flex: 1;
+    padding: 2rem 1rem;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .question-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.4rem;
+    border-bottom: 2px solid var(--pale);
+    background: var(--pale);
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .q-domain-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+  .q-domain-tag.FGR { background: var(--FGR-bg); color: var(--FGR); }
+  .q-domain-tag.PAR { background: var(--PAR-bg); color: var(--PAR); }
+  .q-domain-tag.NR  { background: var(--NR-bg);  color: var(--NR);  }
+  .q-domain-tag.GSR { background: var(--GSR-bg); color: var(--GSR); }
+
+  .q-type-tag {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--border);
+    padding: 3px 9px;
+    border-radius: 10px;
+    margin-left: auto;
+    font-weight: 500;
+  }
+
+  .vocab-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .vocab-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .vocab-btn.flagged { background: #fef8e8; border-color: var(--gold); color: var(--gold); }
+  .vocab-btn .flag-icon { font-size: 14px; }
+
+  .q-body { padding: 1.4rem; }
+
+  .q-stem {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+  .q-stem .math {
+    font-family: 'DM Mono', monospace;
+    background: var(--pale);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .q-instruction {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Selected Response */
+  .sr-options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .sr-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: white;
+  }
+  .sr-option:hover { border-color: var(--navy); background: var(--pale); }
+  .sr-option.selected { border-color: var(--navy); background: #e8eef8; }
+  .sr-option input[type="radio"] { display: none; }
+  .sr-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .sr-option.selected .sr-letter {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+  .sr-text { font-size: 0.95rem; line-height: 1.55; padding-top: 2px; }
+
+  /* Multi-select */
+  .ms-options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .ms-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: white;
+  }
+  .ms-option:hover { border-color: var(--teal); background: var(--sky); }
+  .ms-option.selected { border-color: var(--teal); background: var(--sky); }
+  .ms-option input[type="checkbox"] { display: none; }
+  .ms-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s;
+    font-size: 14px;
+    color: transparent;
+  }
+  .ms-option.selected .ms-check {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+  .ms-text { font-size: 0.95rem; line-height: 1.55; padding-top: 2px; }
+
+  /* Drag and drop */
+  .dnd-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .dnd-source-area, .dnd-target-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    min-height: 120px;
+  }
+  .dnd-source-area { background: var(--pale); }
+  .dnd-target-area { background: white; }
+  .dnd-area-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .dnd-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-family: 'DM Mono', monospace;
+    cursor: grab;
+    margin: 3px;
+    user-select: none;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .dnd-item:hover { transform: translateY(-2px); opacity: 0.9; }
+  .dnd-item.dragging { opacity: 0.4; }
+  .dnd-target-area.drag-over { border-color: var(--teal); background: var(--sky); }
+  .dnd-targets { display: flex; flex-direction: column; gap: 0.6rem; }
+  .dnd-bucket {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    min-height: 50px;
+    background: white;
+    transition: all 0.2s;
+  }
+  .dnd-bucket.drag-over { border-color: var(--teal); background: var(--sky); }
+  .dnd-bucket-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .dnd-bucket .dnd-item {
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    margin: 2px;
+    cursor: pointer;
+    background: var(--teal);
+  }
+
+  /* Table displays */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 0.8rem 0;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: white;
+    padding: 7px 12px;
+    text-align: left;
+    font-weight: 500;
+  }
+  .data-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+  .data-table tr:nth-child(even) td { background: var(--pale); }
+
+  /* Nav buttons */
+  .q-footer {
+    padding: 1rem 1.4rem;
+    border-top: 2px solid var(--pale);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .btn {
+    padding: 0.65rem 1.4rem;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-nav { background: var(--pale); color: var(--text); }
+  .btn-nav:hover { background: var(--border); }
+  .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: #0d2540; }
+  .btn-submit-final {
+    background: var(--teal);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+  }
+  .btn-submit-final:hover { background: #0a5440; }
+
+  .q-nav-bar {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    margin-bottom: 1.5rem;
+  }
+  .q-nav-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.6rem;
+  }
+  .q-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .q-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    background: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .q-dot:hover { border-color: var(--navy); color: var(--navy); }
+  .q-dot.answered { background: var(--navy); border-color: var(--navy); color: white; }
+  .q-dot.current { border-color: var(--teal); color: var(--teal); }
+  .q-dot.answered.current { background: var(--teal); border-color: var(--teal); color: white; }
+  .q-dot.vocab-flagged { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+  /* ── RESULTS SCREEN ─────────────────────────────────── */
+  #results-screen {
+    display: none;
+    min-height: 100vh;
+    background: #f0f4f8;
+    padding: 2rem 1rem;
+  }
+  #results-screen.active { display: block; }
+
+  .results-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .results-hero {
+    background: var(--navy);
+    color: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .results-hero .score-big {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .results-hero .score-label {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+  }
+  .achievement-badge {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .achievement-badge.beginning    { background: #fde8e8; color: var(--red); }
+  .achievement-badge.developing   { background: #fef8e8; color: var(--gold); }
+  .achievement-badge.proficient   { background: var(--sky); color: var(--teal); }
+  .achievement-badge.distinguished { background: #e8eef8; color: var(--navy); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media(max-width:560px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .result-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.3rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .result-card h3 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .domain-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+  .domain-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    width: 50px;
+    flex-shrink: 0;
+  }
+  .domain-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--pale);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .domain-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+  }
+  .domain-bar.FGR { background: var(--FGR); }
+  .domain-bar.PAR { background: var(--PAR); }
+  .domain-bar.NR  { background: var(--NR); }
+  .domain-bar.GSR { background: var(--GSR); }
+  .domain-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    width: 38px;
+    text-align: right;
+    color: var(--text);
+  }
+
+  .vocab-summary {
+    background: #fef8e8;
+    border: 2px solid #f0d080;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+  }
+  .vocab-summary h3 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .vocab-flag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .vocab-flag-chip {
+    background: white;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .submit-status {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .submit-status.success { color: var(--teal); }
+  .submit-status.error   { color: var(--red); }
+
+  .btn-retake {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 1.5rem auto 0;
+    padding: 0.9rem;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+  }
+  .btn-retake:hover { background: #0d2540; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- ENTRY SCREEN -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="entry-screen" class="screen active">
+  <div class="entry-card">
+    <div class="sim-logo">
+      <div class="badge">Georgia Milestones EOG</div>
+      <h1>Grade 8 Mathematics<br>Practice Simulation</h1>
+      <p>40 questions · Timed · Blueprint-aligned</p>
+    </div>
+
+    <div class="domain-pills">
+      <span class="domain-pill FGR">FGR ~40%</span>
+      <span class="domain-pill PAR">PAR ~28%</span>
+      <span class="domain-pill NR">NR ~19%</span>
+      <span class="domain-pill GSR">GSR ~14%</span>
+    </div>
+
+    <div class="form-group">
+      <label>Your Full Name</label>
+      <input type="text" id="student-name" placeholder="First Last" autocomplete="name">
+    </div>
+
+    <div class="form-group">
+      <label>Class Period</label>
+      <select id="student-period">
+        <option value="">Select period...</option>
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6</option>
+        <option>7</option><option>8</option>
+      </select>
+    </div>
+
+    <div class="info-box">
+      <strong>Vocabulary Flag:</strong> If a question uses a word you don't know, click the 🚩 flag button. Your teacher will see which terms were barriers.<br><br>
+      <strong>Question types:</strong> Selected response, multi-select (choose all that apply), and drag-and-drop — just like the real EOG.
+    </div>
+
+    <button class="btn-start" onclick="startSim()">Begin Simulation →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- QUIZ SCREEN -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="quiz-screen" class="screen">
+  <div class="quiz-header">
+    <div class="student-info">
+      <div><strong id="hdr-name">Student</strong></div>
+      <div>Period <span id="hdr-period">—</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progress-label">Question 1 of 40</div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progress-bar"></div>
+      </div>
+    </div>
+    <div class="timer-display" id="timer">45:00</div>
+  </div>
+
+  <div class="quiz-body">
+    <!-- Question nav dots -->
+    <div class="q-nav-bar">
+      <div class="q-nav-label">Question Navigator · 🚩 = vocabulary flagged</div>
+      <div class="q-dots" id="q-dots"></div>
+    </div>
+
+    <!-- Question card rendered here -->
+    <div id="question-container"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- RESULTS SCREEN -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="results-screen" class="screen">
+  <div class="results-wrap">
+    <div class="results-hero">
+      <div class="score-big" id="res-score">—</div>
+      <div class="score-label" id="res-fraction">— correct out of 40</div>
+      <div>
+        <span class="achievement-badge" id="res-level">—</span>
+      </div>
+      <div style="font-size:0.85rem;opacity:0.7;margin-top:0.5rem" id="res-name-period">—</div>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card">
+        <h3>Domain Breakdown</h3>
+        <div id="domain-breakdown"></div>
+      </div>
+      <div class="result-card">
+        <h3>Score Details</h3>
+        <div id="score-details"></div>
+      </div>
+    </div>
+
+    <div class="vocab-summary" id="vocab-summary-card">
+      <h3>🚩 Vocabulary Flags — Items Where Words Were a Barrier</h3>
+      <div class="vocab-flag-list" id="vocab-flag-list"></div>
+    </div>
+
+    <div class="submit-status" id="submit-status">Submitting results to your teacher...</div>
+
+    <button class="btn-retake" onclick="location.reload()">Retake Simulation</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// QUESTION BANK — 40 questions aligned to July 2025 Blueprint
+// DOK distribution: DOK1≈8(20%), DOK2≈24(60%), DOK3≈8(20%)
+// Domain distribution: FGR=16, PAR=11, NR=8, GSR=5
+// ══════════════════════════════════════════════════════════════════
+const QUESTIONS = [
+
+// ─── FGR 1 ─ DOK 1 ─ SR ─────────────────────────────────────────
+{id:1, domain:"FGR", dok:1, type:"sr",
+ stem:"Which of the following represents a function?",
+ options:[
+   "A set of ordered pairs: {(1,2), (1,3), (2,4)}",
+   "A mapping where input 3 maps to both 5 and 7",
+   "A table where each x-value has exactly one y-value",
+   "A graph that fails the vertical line test"
+ ],
+ correct:"C",
+ vocabTerms:["function","vertical line test","input","output"]
+},
+
+// ─── FGR 2 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:2, domain:"FGR", dok:2, type:"sr",
+ stem:"A linear function has a rate of change of −3 and an initial value of 8. Which equation represents this function?",
+ options:["y = 8x − 3","y = −3x + 8","y = 3x + 8","y = −8x + 3"],
+ correct:"B",
+ vocabTerms:["rate of change","initial value","slope-intercept form"]
+},
+
+// ─── FGR 3 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:3, domain:"FGR", dok:2, type:"sr",
+ stem:"The table below shows values of a linear function.\n\nx: 0, 2, 4, 6\ny: 5, 11, 17, 23\n\nWhat is the rate of change of this function?",
+ options:["2","3","5","6"],
+ correct:"B",
+ vocabTerms:["rate of change","linear function"]
+},
+
+// ─── FGR 4 ─ DOK 1 ─ SR ─────────────────────────────────────────
+{id:4, domain:"FGR", dok:1, type:"sr",
+ stem:"What is the y-intercept of the linear function y = 4x − 7?",
+ options:["4","−7","7","−4"],
+ correct:"B",
+ vocabTerms:["y-intercept","slope-intercept form"]
+},
+
+// ─── FGR 5 ─ DOK 2 ─ MS ─────────────────────────────────────────
+{id:5, domain:"FGR", dok:2, type:"ms",
+ stem:"Which of the following are true about the linear function y = −2x + 6? Select ALL that apply.",
+ options:[
+   "The slope is −2",
+   "The y-intercept is 6",
+   "The function is increasing",
+   "When x = 3, y = 0",
+   "The x-intercept is −3"
+ ],
+ correct:["A","B","D"],
+ vocabTerms:["slope","y-intercept","x-intercept","increasing"]
+},
+
+// ─── FGR 6 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:6, domain:"FGR", dok:2, type:"sr",
+ stem:"A scatter plot shows data about study hours (x) and test scores (y). The line of best fit is y = 7x + 45. A student studies for 5 hours. What score does the model predict?",
+ options:["75","80","90","35"],
+ correct:"C",
+ vocabTerms:["scatter plot","line of best fit","prediction"]
+},
+
+// ─── FGR 7 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:7, domain:"FGR", dok:2, type:"sr",
+ stem:"The line of best fit for a scatter plot is y = 3x + 12, where x is years of experience and y is salary (in thousands). What does the slope 3 represent in this context?",
+ options:[
+   "A starting salary of $3,000",
+   "For each additional year of experience, salary increases by $3,000",
+   "A salary of $12,000 with no experience",
+   "The total salary after 3 years"
+ ],
+ correct:"B",
+ vocabTerms:["slope","line of best fit","bivariate data"]
+},
+
+// ─── FGR 8 ─ DOK 3 ─ MS ─────────────────────────────────────────
+{id:8, domain:"FGR", dok:3, type:"ms",
+ stem:"Two functions are defined as follows:\nFunction A: y = 2x + 5\nFunction B: passes through (0, 3) and (4, 11)\n\nSelect ALL statements that are true.",
+ options:[
+   "Function A has a greater y-intercept than Function B",
+   "Function B has a greater rate of change than Function A",
+   "Both functions are increasing",
+   "Function A and Function B have the same y-intercept",
+   "Function B passes through the point (2, 7)"
+ ],
+ correct:["A","B","C","E"],
+ vocabTerms:["rate of change","y-intercept","increasing"]
+},
+
+// ─── FGR 9 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:9, domain:"FGR", dok:2, type:"sr",
+ stem:"Two lines are graphed. Line 1 passes through (0, 4) and (3, 4). Line 2 passes through (2, 1) and (2, 5). What is the relationship between these lines?",
+ options:[
+   "Parallel — both have positive slopes",
+   "Perpendicular — one is horizontal, one is vertical",
+   "Intersecting — they cross at one point",
+   "The same line — they overlap completely"
+ ],
+ correct:"B",
+ vocabTerms:["perpendicular lines","slope","horizontal","vertical"]
+},
+
+// ─── FGR 10 ─ DOK 2 ─ DND ───────────────────────────────────────
+{id:10, domain:"FGR", dok:2, type:"dnd",
+ stem:"A system of two linear equations can have different numbers of solutions depending on the relationship between the lines. Drag each description to the correct solution type.",
+ items:["Lines intersect at one point","Lines are parallel","Lines are the same line"],
+ buckets:["One solution","No solution","Infinitely many solutions"],
+ correct:{"Lines intersect at one point":"One solution","Lines are parallel":"No solution","Lines are the same line":"Infinitely many solutions"},
+ vocabTerms:["system of equations","parallel lines","point of intersection"]
+},
+
+// ─── FGR 11 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:11, domain:"FGR", dok:2, type:"sr",
+ stem:"Solve the system of equations:\ny = 2x + 1\ny = −x + 7",
+ options:["(2, 5)","(3, 4)","(1, 3)","(2, 3)"],
+ correct:"A",
+ vocabTerms:["system of equations","substitution","solution"]
+},
+
+// ─── FGR 12 ─ DOK 3 ─ SR ─────────────────────────────────────────
+{id:12, domain:"FGR", dok:3, type:"sr",
+ stem:"Two gym membership plans are offered:\nPlan A: $10 per month + $25 sign-up fee\nPlan B: $15 per month with no sign-up fee\n\nAfter how many months will the total cost of both plans be equal?",
+ options:["3 months","5 months","4 months","6 months"],
+ correct:"B",
+ vocabTerms:["system of equations","solution","linear equation"]
+},
+
+// ─── FGR 13 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:13, domain:"FGR", dok:2, type:"sr",
+ stem:"Which graph represents a nonlinear function?",
+ options:[
+   "A straight line passing through the origin",
+   "A straight line with a negative slope",
+   "A curve shaped like a parabola",
+   "A horizontal line at y = 4"
+ ],
+ correct:"C",
+ vocabTerms:["nonlinear function","linear function","graph"]
+},
+
+// ─── FGR 14 ─ DOK 2 ─ MS ─────────────────────────────────────────
+{id:14, domain:"FGR", dok:2, type:"ms",
+ stem:"Which of the following scatter plots suggest a NEGATIVE linear association? Select ALL that apply.",
+ options:[
+   "As x increases, y decreases in a roughly straight pattern",
+   "As x increases, y increases sharply in a curve",
+   "Data points fall close to a line going from upper-left to lower-right",
+   "Data points are scattered with no pattern",
+   "The line of best fit has a negative slope"
+ ],
+ correct:["A","C","E"],
+ vocabTerms:["scatter plot","negative association","line of best fit","linear association"]
+},
+
+// ─── FGR 15 ─ DOK 3 ─ SR ─────────────────────────────────────────
+{id:15, domain:"FGR", dok:3, type:"sr",
+ stem:"A function is defined by the equation 3x + 2y = 12. Which of the following is an equivalent form that reveals the slope and y-intercept most clearly?",
+ options:[
+   "y = −(3/2)x + 6",
+   "y = (3/2)x − 6",
+   "y = −(2/3)x + 4",
+   "2y = −3x + 12"
+ ],
+ correct:"A",
+ vocabTerms:["slope-intercept form","standard form","slope","y-intercept"]
+},
+
+// ─── FGR 16 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:16, domain:"FGR", dok:2, type:"sr",
+ stem:"The domain of a linear function modeling the number of weeks a student has been in school is 0 ≤ x ≤ 36. What does this domain represent?",
+ options:[
+   "The student attends school between 0 and 36 hours per day",
+   "The school year lasts at most 36 weeks",
+   "The student can only attend school 36 days total",
+   "The function has 36 solutions"
+ ],
+ correct:"B",
+ vocabTerms:["domain","linear function","function"]
+},
+
+// ─── PAR 1 ─ DOK 1 ─ SR ─────────────────────────────────────────
+{id:17, domain:"PAR", dok:1, type:"sr",
+ stem:"In the expression 5x² − 3x + 7, what is the coefficient of x?",
+ options:["5","−3","7","2"],
+ correct:"B",
+ vocabTerms:["coefficient","term","expression"]
+},
+
+// ─── PAR 2 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:18, domain:"PAR", dok:2, type:"sr",
+ stem:"Solve for x: 3(2x − 4) = 2x + 8",
+ options:["x = 5","x = 4","x = 2","x = 10"],
+ correct:"A",
+ vocabTerms:["distributive property","coefficient","like terms","solution"]
+},
+
+// ─── PAR 3 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:19, domain:"PAR", dok:2, type:"sr",
+ stem:"Which equation has no solution?",
+ options:[
+   "2x + 4 = 2x + 4",
+   "3x + 6 = 3(x + 2)",
+   "4x + 1 = 4x + 5",
+   "5x − 3 = 2x + 9"
+ ],
+ correct:"C",
+ vocabTerms:["no solution","linear equation","solution"]
+},
+
+// ─── PAR 4 ─ DOK 2 ─ DND ─────────────────────────────────────────
+{id:20, domain:"PAR", dok:2, type:"dnd",
+ stem:"Classify each equation by its number of solutions. Drag each equation to the correct category.",
+ items:["5x + 3 = 5x + 7","2x + 4 = 10","3(x + 1) = 3x + 3"],
+ buckets:["One solution","No solution","Infinitely many solutions"],
+ correct:{"5x + 3 = 5x + 7":"No solution","2x + 4 = 10":"One solution","3(x + 1) = 3x + 3":"Infinitely many solutions"},
+ vocabTerms:["one solution","no solution","infinitely many solutions"]
+},
+
+// ─── PAR 5 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:21, domain:"PAR", dok:2, type:"sr",
+ stem:"A school store sells pencils for $0.25 each and notebooks for $1.50 each. Mario spends exactly $6.50. If Mario buys 2 notebooks, how many pencils did he buy?",
+ options:["4","6","8","14"],
+ correct:"C",
+ vocabTerms:["linear equation","variable","solution"]
+},
+
+// ─── PAR 6 ─ DOK 3 ─ SR ─────────────────────────────────────────
+{id:22, domain:"PAR", dok:3, type:"sr",
+ stem:"Solve for x in terms of a and b: ax + 3 = b",
+ options:["x = (b−3)/a","x = b − 3a","x = (b+3)/a","x = a(b−3)"],
+ correct:"A",
+ vocabTerms:["literal equation","coefficient","variable","solution"]
+},
+
+// ─── PAR 7 ─ DOK 2 ─ MS ─────────────────────────────────────────
+{id:23, domain:"PAR", dok:2, type:"ms",
+ stem:"Which of the following are correct steps when solving −2(x + 5) = 4x − 2? Select ALL that apply.",
+ options:[
+   "Distribute to get −2x − 10 = 4x − 2",
+   "Distribute to get −2x + 10 = 4x − 2",
+   "Add 2x to both sides to get −10 = 6x − 2",
+   "Subtract 4x from both sides to get −6x − 10 = −2",
+   "The solution is x = −4/3"
+ ],
+ correct:["A","C"],
+ vocabTerms:["distributive property","coefficient","like terms"]
+},
+
+// ─── PAR 8 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:24, domain:"PAR", dok:2, type:"sr",
+ stem:"Solve: (x/3) + 5 > 8",
+ options:["x > 1","x > 3","x > 9","x > 39"],
+ correct:"C",
+ vocabTerms:["inequality","solution set","variable"]
+},
+
+// ─── PAR 9 ─ DOK 3 ─ SR ─────────────────────────────────────────
+{id:25, domain:"PAR", dok:3, type:"sr",
+ stem:"The formula for the area of a trapezoid is A = ½h(b₁ + b₂). Which equation correctly expresses b₁ in terms of A, h, and b₂?",
+ options:[
+   "b₁ = 2A/h − b₂",
+   "b₁ = 2A − h − b₂",
+   "b₁ = A/(2h) − b₂",
+   "b₁ = 2A/h + b₂"
+ ],
+ correct:"A",
+ vocabTerms:["literal equation","formula","variable","coefficient"]
+},
+
+// ─── PAR 10 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:26, domain:"PAR", dok:2, type:"sr",
+ stem:"Which value of x makes the equation 5x − 2 = 3x + 8 true?",
+ options:["3","5","10","2"],
+ correct:"B",
+ vocabTerms:["solution","linear equation","variable"]
+},
+
+// ─── PAR 11 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:27, domain:"PAR", dok:2, type:"sr",
+ stem:"The graph of y = mx passes through the origin. If b is added to create y = mx + b, what changes in the graph?",
+ options:[
+   "The slope changes but the y-intercept stays at zero",
+   "The y-intercept shifts to b and the slope remains m",
+   "The graph reflects across the x-axis",
+   "The slope becomes b and the y-intercept becomes m"
+ ],
+ correct:"B",
+ vocabTerms:["slope","y-intercept","proportional","non-proportional"]
+},
+
+// ─── NR 1 ─ DOK 1 ─ SR ─────────────────────────────────────────
+{id:28, domain:"NR", dok:1, type:"sr",
+ stem:"Which of the following is an irrational number?",
+ options:["√16","0.333...","√7","−5/3"],
+ correct:"C",
+ vocabTerms:["irrational number","rational number","square root"]
+},
+
+// ─── NR 2 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:29, domain:"NR", dok:2, type:"sr",
+ stem:"Between which two consecutive integers does √50 lie?",
+ options:["5 and 6","6 and 7","7 and 8","4 and 5"],
+ correct:"C",
+ vocabTerms:["irrational number","square root","approximation"]
+},
+
+// ─── NR 3 ─ DOK 1 ─ SR ─────────────────────────────────────────
+{id:30, domain:"NR", dok:1, type:"sr",
+ stem:"What is the value of ∛(−27)?",
+ options:["3","−3","9","−9"],
+ correct:"B",
+ vocabTerms:["cube root","perfect cube","integer"]
+},
+
+// ─── NR 4 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:31, domain:"NR", dok:2, type:"sr",
+ stem:"Which expression is equivalent to x⁵ · x⁻³?",
+ options:["x⁸","x²","x⁻¹⁵","x−²"],
+ correct:"B",
+ vocabTerms:["properties of exponents","integer exponent","base"]
+},
+
+// ─── NR 5 ─ DOK 2 ─ MS ─────────────────────────────────────────
+{id:32, domain:"NR", dok:2, type:"ms",
+ stem:"Which of the following expressions are equivalent to 2⁴ · 2⁻² ? Select ALL that apply.",
+ options:["2²","4","2⁶","2⁴⁺⁽⁻²⁾","8"],
+ correct:["A","B","D"],
+ vocabTerms:["properties of exponents","integer exponent","equivalent expressions"]
+},
+
+// ─── NR 6 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:33, domain:"NR", dok:2, type:"sr",
+ stem:"The diameter of a human hair is approximately 0.00007 meters. Which expression correctly represents this in scientific notation?",
+ options:["7 × 10⁻⁵","7 × 10⁵","7 × 10⁻⁴","0.7 × 10⁻⁴"],
+ correct:"A",
+ vocabTerms:["scientific notation","coefficient","decimal notation"]
+},
+
+// ─── NR 7 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:34, domain:"NR", dok:2, type:"sr",
+ stem:"Multiply: (3 × 10⁴) × (2 × 10³)",
+ options:["6 × 10⁷","6 × 10¹²","5 × 10⁷","6 × 10⁸"],
+ correct:"A",
+ vocabTerms:["scientific notation","properties of exponents","coefficient"]
+},
+
+// ─── NR 8 ─ DOK 3 ─ SR ─────────────────────────────────────────
+{id:35, domain:"NR", dok:3, type:"sr",
+ stem:"The distance from Earth to Mars is approximately 2.25 × 10⁸ km. The distance from Earth to the Moon is approximately 3.84 × 10⁵ km. About how many times farther is Mars from Earth than the Moon is from Earth?",
+ options:["About 58 times","About 586 times","About 5,860 times","About 586,000 times"],
+ correct:"B",
+ vocabTerms:["scientific notation","division","approximation"]
+},
+
+// ─── GSR 1 ─ DOK 1 ─ SR ─────────────────────────────────────────
+{id:36, domain:"GSR", dok:1, type:"sr",
+ stem:"A right triangle has legs of length 6 and 8. What is the length of the hypotenuse?",
+ options:["10","12","14","√148"],
+ correct:"A",
+ vocabTerms:["Pythagorean Theorem","hypotenuse","leg","right triangle"]
+},
+
+// ─── GSR 2 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:37, domain:"GSR", dok:2, type:"sr",
+ stem:"What is the distance between the points (1, 2) and (4, 6) in the coordinate plane?",
+ options:["5","7","25","√7"],
+ correct:"A",
+ vocabTerms:["distance formula","Pythagorean Theorem","coordinate plane"]
+},
+
+// ─── GSR 3 ─ DOK 2 ─ SR ─────────────────────────────────────────
+{id:38, domain:"GSR", dok:2, type:"sr",
+ stem:"A cylinder has a radius of 5 cm and a height of 12 cm. What is its volume? Use π ≈ 3.14.",
+ options:["942 cm³","188.4 cm³","3,769 cm³","1,884 cm³"],
+ correct:"A",
+ vocabTerms:["volume","cylinder","radius","height","pi"]
+},
+
+// ─── GSR 4 ─ DOK 2 ─ MS ─────────────────────────────────────────
+{id:39, domain:"GSR", dok:2, type:"ms",
+ stem:"Which of the following sets of side lengths form a right triangle? Select ALL that apply.",
+ options:[
+   "3, 4, 5",
+   "5, 12, 13",
+   "6, 8, 11",
+   "8, 15, 17",
+   "7, 10, 12"
+ ],
+ correct:["A","B","D"],
+ vocabTerms:["Pythagorean Theorem","right triangle","converse"]
+},
+
+// ─── GSR 5 ─ DOK 3 ─ SR ─────────────────────────────────────────
+{id:40, domain:"GSR", dok:3, type:"sr",
+ stem:"A cone has a radius of 6 cm and a slant height of 10 cm. First, find the actual height of the cone using the Pythagorean Theorem. Then calculate the volume. Use π ≈ 3.14.",
+ options:["301.44 cm³","376.8 cm³","452.16 cm³","602.88 cm³"],
+ correct:"A",
+ vocabTerms:["cone","volume","Pythagorean Theorem","radius","slant height","height"]
+}
+
+];
+
+// ══════════════════════════════════════════════════════════════════
+// SIMULATION STATE
+// ══════════════════════════════════════════════════════════════════
+let state = {
+  studentName: "",
+  period: "",
+  currentQ: 0,
+  answers: {},        // qIndex -> answer (string or array)
+  vocabFlags: {},     // qIndex -> bool
+  startTime: null,
+  timerInterval: null,
+  secondsLeft: 45 * 60
+};
+
+// ── ENTRY ────────────────────────────────────────────────────────
+function startSim() {
+  const name = document.getElementById('student-name').value.trim();
+  const period = document.getElementById('student-period').value;
+  if (!name) { alert('Please enter your name before starting.'); return; }
+  if (!period) { alert('Please select your class period before starting.'); return; }
+
+  state.studentName = name;
+  state.period = period;
+  state.startTime = Date.now();
+
+  document.getElementById('hdr-name').textContent = name;
+  document.getElementById('hdr-period').textContent = period;
+
+  showScreen('quiz-screen');
+  buildNavDots();
+  renderQuestion(0);
+  startTimer();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ── TIMER ────────────────────────────────────────────────────────
+function startTimer() {
+  state.timerInterval = setInterval(() => {
+    state.secondsLeft--;
+    updateTimerDisplay();
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.timerInterval);
+      finishSim();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.secondsLeft / 60);
+  const s = state.secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer-display' + (state.secondsLeft < 300 ? ' warn' : '');
+}
+
+// ── NAV DOTS ─────────────────────────────────────────────────────
+function buildNavDots() {
+  const container = document.getElementById('q-dots');
+  container.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'q-dot';
+    dot.id = `dot-${i}`;
+    dot.textContent = i + 1;
+    dot.onclick = () => renderQuestion(i);
+    container.appendChild(dot);
+  });
+}
+
+function updateDots() {
+  QUESTIONS.forEach((q, i) => {
+    const dot = document.getElementById(`dot-${i}`);
+    if (!dot) return;
+    dot.className = 'q-dot';
+    if (state.answers[i] !== undefined) dot.classList.add('answered');
+    if (i === state.currentQ) dot.classList.add('current');
+    if (state.vocabFlags[i]) dot.classList.add('vocab-flagged');
+  });
+}
+
+// ── RENDER QUESTION ───────────────────────────────────────────────
+function renderQuestion(idx) {
+  state.currentQ = idx;
+  const q = QUESTIONS[idx];
+  const container = document.getElementById('question-container');
+
+  // Progress
+  document.getElementById('progress-label').textContent = `Question ${idx+1} of ${QUESTIONS.length}`;
+  document.getElementById('progress-bar').style.width = `${((idx+1)/QUESTIONS.length)*100}%`;
+
+  const typeLabel = {sr:'Selected Response', ms:'Multi-Select', dnd:'Drag & Drop'};
+  const isFlagged = !!state.vocabFlags[idx];
+
+  let bodyHTML = '';
+  if (q.type === 'sr') {
+    bodyHTML = renderSR(q, idx);
+  } else if (q.type === 'ms') {
+    bodyHTML = renderMS(q, idx);
+  } else if (q.type === 'dnd') {
+    bodyHTML = renderDND(q, idx);
+  }
+
+  // Format stem — handle newlines and math
+  const stemFormatted = q.stem
+    .replace(/\n/g, '<br>')
+    .replace(/y = ([^<]+)/g, (m, p) => `y = <span class="math">${p}</span>`)
+    .replace(/√(\d+)/g, '√<span class="math">$1</span>');
+
+  container.innerHTML = `
+    <div class="question-card">
+      <div class="q-header">
+        <span class="q-num">Q${idx+1}</span>
+        <span class="q-domain-tag ${q.domain}">${q.domain}</span>
+        <span class="q-type-tag">${typeLabel[q.type]}</span>
+        <span style="margin-left:auto"></span>
+        <button class="vocab-btn ${isFlagged?'flagged':''}" onclick="toggleVocabFlag(${idx})" id="vocab-btn-${idx}">
+          <span class="flag-icon">🚩</span>
+          ${isFlagged ? 'Vocab flagged' : 'Flag vocab'}
+        </button>
+      </div>
+      <div class="q-body">
+        ${q.type==='ms' ? '<div class="q-instruction">Select ALL that apply</div>' : ''}
+        ${q.type==='dnd' ? '<div class="q-instruction">Drag each item to the correct category</div>' : ''}
+        <div class="q-stem">${stemFormatted}</div>
+        ${bodyHTML}
+      </div>
+      <div class="q-footer">
+        <button class="btn btn-nav" onclick="renderQuestion(${idx-1})" ${idx===0?'disabled':''}>← Previous</button>
+        ${idx < QUESTIONS.length-1
+          ? `<button class="btn btn-primary" onclick="renderQuestion(${idx+1})">Next →</button>`
+          : `<button class="btn btn-submit-final" onclick="finishSim()">Submit Simulation ✓</button>`
+        }
+      </div>
+    </div>
+  `;
+
+  // Restore DND state after render
+  if (q.type === 'dnd') initDND(q, idx);
+
+  updateDots();
+}
+
+// ── SELECTED RESPONSE ─────────────────────────────────────────────
+function renderSR(q, idx) {
+  const letters = ['A','B','C','D'];
+  const saved = state.answers[idx];
+  return `<div class="sr-options">` +
+    q.options.map((opt, i) => {
+      const letter = letters[i];
+      const sel = saved === letter;
+      return `<label class="sr-option ${sel?'selected':''}" onclick="selectSR(${idx},'${letter}',this)">
+        <input type="radio" name="sr-${idx}" value="${letter}" ${sel?'checked':''}>
+        <span class="sr-letter">${letter}</span>
+        <span class="sr-text">${opt}</span>
+      </label>`;
+    }).join('') + `</div>`;
+}
+
+function selectSR(idx, letter, el) {
+  state.answers[idx] = letter;
+  document.querySelectorAll(`label.sr-option`).forEach(l => l.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('.sr-letter').style.background = 'var(--navy)';
+  updateDots();
+}
+
+// ── MULTI-SELECT ──────────────────────────────────────────────────
+function renderMS(q, idx) {
+  const letters = ['A','B','C','D','E'];
+  const saved = state.answers[idx] || [];
+  return `<div class="ms-options">` +
+    q.options.map((opt, i) => {
+      const letter = letters[i];
+      const sel = saved.includes(letter);
+      return `<div class="ms-option ${sel?'selected':''}" onclick="toggleMS(${idx},'${letter}',this)">
+        <span class="ms-check">${sel?'✓':''}</span>
+        <span class="ms-text">${opt}</span>
+      </div>`;
+    }).join('') + `</div>`;
+}
+
+function toggleMS(idx, letter, el) {
+  if (!state.answers[idx]) state.answers[idx] = [];
+  const arr = state.answers[idx];
+  const pos = arr.indexOf(letter);
+  const check = el.querySelector('.ms-check');
+  if (pos >= 0) {
+    arr.splice(pos, 1);
+    el.classList.remove('selected');
+    check.textContent = '';
+  } else {
+    arr.push(letter);
+    el.classList.add('selected');
+    check.textContent = '✓';
+  }
+  if (arr.length === 0) delete state.answers[idx];
+  updateDots();
+}
+
+// ── DRAG AND DROP ─────────────────────────────────────────────────
+function renderDND(q, idx) {
+  const saved = state.answers[idx] || {};
+  // Items not yet placed
+  const placed = Object.values(saved);
+  const unplaced = q.items.filter(item => !placed.includes(item));
+
+  let sourcesHTML = unplaced.map(item =>
+    `<div class="dnd-item" draggable="true" data-item="${encodeURIComponent(item)}" ondragstart="dndDragStart(event)">${item}</div>`
+  ).join('');
+
+  let bucketsHTML = q.buckets.map(bucket => {
+    const placedItem = Object.keys(saved).find(k => saved[k] === bucket);
+    return `
+      <div class="dnd-bucket" data-bucket="${encodeURIComponent(bucket)}"
+           ondragover="dndOver(event)" ondrop="dndDrop(event,${idx})"
+           ondragleave="dndLeave(event)">
+        <div class="dnd-bucket-label">${bucket}</div>
+        ${placedItem ? `<div class="dnd-item" draggable="true" data-item="${encodeURIComponent(placedItem)}" data-from-bucket="${encodeURIComponent(bucket)}" ondragstart="dndDragStart(event)" onclick="dndReturn(event,${idx})">${placedItem}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="dnd-container">
+      <div>
+        <div class="dnd-source-area" id="dnd-source-${idx}"
+             ondragover="dndOver(event)" ondrop="dndDropSource(event,${idx})" ondragleave="dndLeave(event)">
+          <div class="dnd-area-label">Items — drag to a category →</div>
+          ${sourcesHTML}
+        </div>
+      </div>
+      <div class="dnd-targets">${bucketsHTML}</div>
+    </div>`;
+}
+
+function initDND(q, idx) { /* DND is initialized via renderDND */ }
+
+function dndDragStart(e) {
+  e.dataTransfer.setData('item', e.target.dataset.item);
+  e.dataTransfer.setData('fromBucket', e.target.dataset.fromBucket || '');
+  e.target.classList.add('dragging');
+  setTimeout(() => e.target.classList.remove('dragging'), 0);
+}
+
+function dndOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function dndLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function dndDrop(e, idx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const item = decodeURIComponent(e.dataTransfer.getData('item'));
+  const fromBucket = decodeURIComponent(e.dataTransfer.getData('fromBucket'));
+  const toBucket = decodeURIComponent(e.currentTarget.dataset.bucket);
+
+  if (!state.answers[idx]) state.answers[idx] = {};
+  // Remove from old bucket if it was placed
+  if (fromBucket) delete state.answers[idx][item];
+  // Remove anything already in this bucket
+  Object.keys(state.answers[idx]).forEach(k => {
+    if (state.answers[idx][k] === toBucket) delete state.answers[idx][k];
+  });
+  state.answers[idx][item] = toBucket;
+
+  if (Object.keys(state.answers[idx]).length === 0) delete state.answers[idx];
+  renderQuestion(idx);
+}
+
+function dndDropSource(e, idx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const item = decodeURIComponent(e.dataTransfer.getData('item'));
+  const fromBucket = decodeURIComponent(e.dataTransfer.getData('fromBucket'));
+  if (fromBucket && state.answers[idx]) {
+    delete state.answers[idx][item];
+    if (Object.keys(state.answers[idx]).length === 0) delete state.answers[idx];
+    renderQuestion(idx);
+  }
+}
+
+function dndReturn(e, idx) {
+  // Click to return item to source
+  const item = decodeURIComponent(e.currentTarget.dataset.item);
+  const fromBucket = decodeURIComponent(e.currentTarget.dataset.fromBucket);
+  if (state.answers[idx] && fromBucket) {
+    delete state.answers[idx][item];
+    if (Object.keys(state.answers[idx]).length === 0) delete state.answers[idx];
+    renderQuestion(idx);
+  }
+}
+
+// ── VOCAB FLAG ─────────────────────────────────────────────────────
+function toggleVocabFlag(idx) {
+  state.vocabFlags[idx] = !state.vocabFlags[idx];
+  const btn = document.getElementById(`vocab-btn-${idx}`);
+  if (state.vocabFlags[idx]) {
+    btn.classList.add('flagged');
+    btn.innerHTML = '<span class="flag-icon">🚩</span> Vocab flagged';
+  } else {
+    btn.classList.remove('flagged');
+    btn.innerHTML = '<span class="flag-icon">🚩</span> Flag vocab';
+  }
+  updateDots();
+}
+
+// ── SCORING ────────────────────────────────────────────────────────
+function scoreSimulation() {
+  let total = 0;
+  let correct = 0;
+  const domains = { FGR:{correct:0,total:0}, PAR:{correct:0,total:0}, NR:{correct:0,total:0}, GSR:{correct:0,total:0} };
+  const answerLog = {};
+
+  QUESTIONS.forEach((q, i) => {
+    total++;
+    domains[q.domain].total++;
+    const ans = state.answers[i];
+    let isCorrect = false;
+
+    if (q.type === 'sr') {
+      isCorrect = ans === q.correct;
+    } else if (q.type === 'ms') {
+      const sorted = a => Array.isArray(a) ? [...a].sort().join(',') : '';
+      isCorrect = sorted(ans) === sorted(q.correct);
+    } else if (q.type === 'dnd') {
+      if (ans && typeof ans === 'object') {
+        isCorrect = q.items.every(item => ans[item] === q.correct[item]);
+      }
+    }
+
+    if (isCorrect) { correct++; domains[q.domain].correct++; }
+
+    answerLog[`q${i+1}`] = {
+      selected: ans,
+      correct: q.correct,
+      isCorrect,
+      domain: q.domain,
+      dok: q.dok,
+      type: q.type,
+      vocabFlagged: !!state.vocabFlags[i]
+    };
+  });
+
+  const pct = (correct / total) * 100;
+  let level = "Beginning Learner";
+  if (pct >= 80) level = "Distinguished Learner";
+  else if (pct >= 65) level = "Proficient Learner";
+  else if (pct >= 45) level = "Developing Learner";
+
+  const vocabFlaggedQs = Object.keys(state.vocabFlags)
+    .filter(k => state.vocabFlags[k])
+    .map(k => parseInt(k) + 1);
+
+  const elapsed = (Date.now() - state.startTime) / 60000;
+
+  return { total, correct, pct, level, domains, answerLog, vocabFlaggedQs, elapsed };
+}
+
+// ── FINISH & RESULTS ──────────────────────────────────────────────
+function finishSim() {
+  clearInterval(state.timerInterval);
+  const results = scoreSimulation();
+  showScreen('results-screen');
+  renderResults(results);
+  submitToSheets(results);
+}
+
+function renderResults(r) {
+  document.getElementById('res-score').textContent = `${Math.round(r.pct)}%`;
+  document.getElementById('res-fraction').textContent = `${r.correct} correct out of ${r.total}`;
+  document.getElementById('res-name-period').textContent = `${state.studentName} · Period ${state.period}`;
+
+  const levelBadge = document.getElementById('res-level');
+  levelBadge.textContent = r.level;
+  const levelClass = {
+    'Distinguished Learner':'distinguished',
+    'Proficient Learner':'proficient',
+    'Developing Learner':'developing',
+    'Beginning Learner':'beginning'
+  };
+  levelBadge.className = `achievement-badge ${levelClass[r.level] || 'beginning'}`;
+
+  // Domain breakdown
+  const domainWrap = document.getElementById('domain-breakdown');
+  const domainFull = { FGR:"Functional & Graphical", PAR:"Patterning & Algebraic", NR:"Numerical Reasoning", GSR:"Geometric & Spatial" };
+  domainWrap.innerHTML = Object.entries(r.domains).map(([d, v]) => {
+    const pct = v.total > 0 ? Math.round((v.correct/v.total)*100) : 0;
+    return `
+      <div class="domain-row">
+        <span class="domain-name" style="color:var(--${d})">${d}</span>
+        <div class="domain-bar-wrap">
+          <div class="domain-bar ${d}" style="width:${pct}%"></div>
+        </div>
+        <span class="domain-pct">${v.correct}/${v.total}</span>
+      </div>`;
+  }).join('');
+
+  // Score details
+  const dokBreakdown = {};
+  Object.values(r.answerLog).forEach(a => {
+    if (!dokBreakdown[a.dok]) dokBreakdown[a.dok] = {correct:0,total:0};
+    dokBreakdown[a.dok].total++;
+    if (a.isCorrect) dokBreakdown[a.dok].correct++;
+  });
+
+  document.getElementById('score-details').innerHTML = `
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>Score</td><td>${Math.round(r.pct)}%</td></tr>
+      <tr><td>Correct</td><td>${r.correct} / ${r.total}</td></tr>
+      <tr><td>Achievement Level</td><td>${r.level}</td></tr>
+      <tr><td>DOK 1 correct</td><td>${dokBreakdown[1]?.correct||0}/${dokBreakdown[1]?.total||0}</td></tr>
+      <tr><td>DOK 2 correct</td><td>${dokBreakdown[2]?.correct||0}/${dokBreakdown[2]?.total||0}</td></tr>
+      <tr><td>DOK 3 correct</td><td>${dokBreakdown[3]?.correct||0}/${dokBreakdown[3]?.total||0}</td></tr>
+      <tr><td>Time used</td><td>${Math.round(r.elapsed)} min</td></tr>
+      <tr><td>Vocab flags</td><td>${r.vocabFlaggedQs.length}</td></tr>
+    </table>`;
+
+  // Vocab flags
+  const vocabCard = document.getElementById('vocab-summary-card');
+  const vocabList = document.getElementById('vocab-flag-list');
+  if (r.vocabFlaggedQs.length === 0) {
+    vocabCard.style.display = 'none';
+  } else {
+    vocabList.innerHTML = r.vocabFlaggedQs.map(n =>
+      `<span class="vocab-flag-chip">Q${n}</span>`
+    ).join('');
+  }
+}
+
+// ── SUBMIT TO GOOGLE SHEETS ────────────────────────────────────────
+function submitToSheets(results) {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTIp8i-jLns_7P7SsPKm64jtpv1_0_Lpu_nSTMFGFJTjCM_TvH6CjL42lHYHmgZyVe/exec";
+  const statusEl = document.getElementById('submit-status');
+
+  const payload = {
+    studentName: state.studentName,
+    period: state.period,
+    totalScore: results.pct,
+    numCorrect: results.correct,
+    totalQuestions: results.total,
+    achievementLevel: results.level,
+    domains: results.domains,
+    vocabFlags: results.vocabFlaggedQs,
+    timeMinutes: results.elapsed,
+    answers: results.answerLog
+  };
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    statusEl.textContent = '✓ Results submitted to your teacher successfully.';
+    statusEl.className = 'submit-status success';
+  })
+  .catch(err => {
+    statusEl.textContent = 'Could not submit automatically. Please tell your teacher your score.';
+    statusEl.className = 'submit-status error';
+  });
+}
+</script>
+</body>
+</html>
