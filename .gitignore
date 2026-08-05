@@ -1,0 +1,5 @@
+# Test artifacts
+shot-*.png
+math-*.png
+*-sample.csv
+node_modules/
