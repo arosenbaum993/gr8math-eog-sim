@@ -235,7 +235,21 @@ Support tiers used throughout: **Secure** 80–100% · **Approaching secure**
 
 ## Submitting results
 
-Results POST to a Google Apps Script Web App defined in `SCRIPT_URL`.
+Results POST to a Google Apps Script Web App defined in `SCRIPT_URL`. The
+receiving script is `apps-script/Code.gs` — setup instructions are in the header
+comment of that file.
+
+The row it writes matches the CSV export column for column, so exporting the
+Sheet to CSV pastes straight into the planning workbook's Data tab. It also:
+
+- **takes a script lock**, because a whole class submits inside about a minute
+  and concurrent appends otherwise race and overwrite each other;
+- **matches values to the header by name**, so if you add items later the new
+  columns are appended and earlier rows stay aligned;
+- **archives the raw JSON** of every submission on a second tab, so a row can be
+  rebuilt by hand if a mapping is ever wrong — without re-testing students;
+- **writes unanswered items blank rather than 0**, because a skipped item and a
+  wrong item are different facts and averaging them together would be wrong.
 
 Apps Script Web Apps do not return CORS headers, so the request is sent with
 `mode: "no-cors"`. The browser cannot see whether the script received it — the
@@ -244,8 +258,14 @@ that results were *sent*, and points students to the CSV download if their
 teacher does not see a score. Set `SCRIPT_URL = ""` to disable submission and
 rely on the CSV export alone.
 
-Note that the endpoint is public in this repository. Anyone with the URL can
-POST to it, so treat submitted results as unverified until you see them in class.
+### On the endpoint being public
+
+The URL is visible in this repository, and a Web App deployed as "Anyone" — which
+it must be, since students are not signed in — will accept a post from anyone who
+has it. Setting `SUBMIT_SECRET` in `index.html` and `SHARED_SECRET` in
+`Code.gs` deters casual junk, but it is **not** real security: the value ships in
+the page source. Treat submitted results as unverified until you see them in
+class.
 
 ## Editing the item bank
 

@@ -1,0 +1,2579 @@
+{
+ "studentName": "Dani Fuentes",
+ "period": "4",
+ "mode": "timed",
+ "totalScore": 60,
+ "numCorrect": 30,
+ "totalQuestions": 50,
+ "achievementLevel": "Developing Learner",
+ "achievementLevelIsProvisional": true,
+ "domains": {
+  "PAR": {
+   "correct": 7,
+   "total": 12,
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 6,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 7,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 8,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 9,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 10,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 11,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 12,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "FGR": {
+   "correct": 12,
+   "total": 20,
+   "items": [
+    {
+     "n": 13,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 14,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 15,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 16,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 17,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 18,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 19,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 20,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 21,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 22,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 23,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 24,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 25,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 26,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 27,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 28,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 29,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 30,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 31,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 32,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "NR": {
+   "correct": 6,
+   "total": 10,
+   "items": [
+    {
+     "n": 33,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 34,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 35,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 36,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 37,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 38,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 39,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 40,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 41,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 42,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "GSR": {
+   "correct": 5,
+   "total": 8,
+   "items": [
+    {
+     "n": 43,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 44,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 45,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 46,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 47,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 48,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 49,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 50,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  }
+ },
+ "standards": {
+  "8.PAR.3": {
+   "correct": 5,
+   "total": 9,
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 6,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 7,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 8,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 9,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.4": {
+   "correct": 2,
+   "total": 3,
+   "items": [
+    {
+     "n": 10,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 11,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 12,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5": {
+   "correct": 6,
+   "total": 9,
+   "items": [
+    {
+     "n": 13,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 14,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 15,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 16,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 17,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 18,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 19,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 20,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 21,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.6": {
+   "correct": 1,
+   "total": 5,
+   "items": [
+    {
+     "n": 22,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 23,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 24,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 25,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 26,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.7": {
+   "correct": 5,
+   "total": 6,
+   "items": [
+    {
+     "n": 27,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 28,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 29,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 30,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 31,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 32,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.1": {
+   "correct": 1,
+   "total": 4,
+   "items": [
+    {
+     "n": 33,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 34,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 35,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 36,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.2": {
+   "correct": 5,
+   "total": 6,
+   "items": [
+    {
+     "n": 37,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 38,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 39,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 40,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 41,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 42,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.GSR.8": {
+   "correct": 5,
+   "total": 8,
+   "items": [
+    {
+     "n": 43,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 44,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 45,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 46,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 47,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 48,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 49,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 50,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  }
+ },
+ "objectives": {
+  "8.PAR.3.1": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.3.2": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 3,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.3.6": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 4,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 9,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.3.3": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 5,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 7,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.3.4": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 6,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.3.5": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 8,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.4.1": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 10,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 12,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.PAR.4.2": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 11,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.1": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 13,
+     "ok": false,
+     "answered": false
+    }
+   ]
+  },
+  "8.FGR.5.7": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 14,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.9": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 15,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.4": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 16,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.2": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 17,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.3": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 18,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.6": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 19,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.5": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 20,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.5.8": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 21,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.6.2": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 22,
+     "ok": false,
+     "answered": false
+    }
+   ]
+  },
+  "8.FGR.6.3": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 23,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.6.1": {
+   "correct": 0,
+   "total": 2,
+   "items": [
+    {
+     "n": 24,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 25,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.6.4": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 26,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.7.2": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 27,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.7.4": {
+   "correct": 2,
+   "total": 2,
+   "items": [
+    {
+     "n": 28,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 30,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.7.3": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 29,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.7.5": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 31,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.FGR.7.1": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 32,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.1.1": {
+   "correct": 0,
+   "total": 2,
+   "items": [
+    {
+     "n": 33,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 34,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.1.2": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 35,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 36,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.2.1": {
+   "correct": 2,
+   "total": 2,
+   "items": [
+    {
+     "n": 37,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 38,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.2.2": {
+   "correct": 2,
+   "total": 2,
+   "items": [
+    {
+     "n": 39,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 40,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.2.3": {
+   "correct": 1,
+   "total": 1,
+   "items": [
+    {
+     "n": 41,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.NR.2.4": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 42,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.GSR.8.2": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 43,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 49,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.GSR.8.3": {
+   "correct": 0,
+   "total": 1,
+   "items": [
+    {
+     "n": 44,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "8.GSR.8.1": {
+   "correct": 1,
+   "total": 2,
+   "items": [
+    {
+     "n": 45,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 46,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "8.GSR.8.4": {
+   "correct": 3,
+   "total": 3,
+   "items": [
+    {
+     "n": 47,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 48,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 50,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  }
+ },
+ "doks": {
+  "1": {
+   "correct": 4,
+   "total": 8,
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 13,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 33,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 35,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 37,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 39,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 43,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 47,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "2": {
+   "correct": 16,
+   "total": 28,
+   "items": [
+    {
+     "n": 2,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 6,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 10,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 11,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 14,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 15,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 17,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 18,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 19,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 20,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 22,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 23,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 24,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 27,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 28,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 29,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 31,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 34,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 38,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 40,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 41,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 44,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 45,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 46,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 48,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "3": {
+   "correct": 10,
+   "total": 14,
+   "items": [
+    {
+     "n": 7,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 8,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 9,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 12,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 16,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 21,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 25,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 26,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 30,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 32,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 36,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 42,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 49,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 50,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  }
+ },
+ "units": {
+  "1": {
+   "correct": 5,
+   "total": 9,
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 6,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 7,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 8,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 9,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "2": {
+   "correct": 8,
+   "total": 12,
+   "items": [
+    {
+     "n": 10,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 11,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 12,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 13,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 14,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 15,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 16,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 17,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 18,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 19,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 20,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 21,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "3": {
+   "correct": 1,
+   "total": 5,
+   "items": [
+    {
+     "n": 22,
+     "ok": false,
+     "answered": false
+    },
+    {
+     "n": 23,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 24,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 25,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 26,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  },
+  "4": {
+   "correct": 5,
+   "total": 6,
+   "items": [
+    {
+     "n": 27,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 28,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 29,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 30,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 31,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 32,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "5": {
+   "correct": 6,
+   "total": 10,
+   "items": [
+    {
+     "n": 33,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 34,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 35,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 36,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 37,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 38,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 39,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 40,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 41,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 42,
+     "ok": false,
+     "answered": true
+    }
+   ]
+  },
+  "6": {
+   "correct": 5,
+   "total": 8,
+   "items": [
+    {
+     "n": 43,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 44,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 45,
+     "ok": false,
+     "answered": true
+    },
+    {
+     "n": 46,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 47,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 48,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 49,
+     "ok": true,
+     "answered": true
+    },
+    {
+     "n": 50,
+     "ok": true,
+     "answered": true
+    }
+   ]
+  }
+ },
+ "vocabFlags": [
+  25,
+  42
+ ],
+ "vocabTerms": {
+  "line of best fit": 1,
+  "model": 1,
+  "fit": 1,
+  "closeness": 1,
+  "informally assess": 1,
+  "scientific notation": 1,
+  "decimal notation": 1,
+  "divide": 1,
+  "diameter": 1,
+  "place value": 1
+ },
+ "unanswered": [
+  4,
+  13,
+  22
+ ],
+ "timeMinutes": 61,
+ "answers": [
+  {
+   "n": 1,
+   "id": 1,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.1",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "B",
+   "correct": "B",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A takes the coefficient of the squared term. C takes the constant. D takes the exponent. A student who misses this is not yet reading an expression by its parts."
+  },
+  {
+   "n": 2,
+   "id": 2,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.1",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "C",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A swaps the constant with the rate. D is the most instructive miss: one hour costs $8.5 + 32 = 40.50$, so the student is reading the constant as a total rather than as a fixed starting amount."
+  },
+  {
+   "n": 3,
+   "id": 3,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.2",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "dnd",
+   "selected": {
+    "$5x + 3 = 5x + 7$": "One solution",
+    "$2x + 4 = 10$": "One solution",
+    "$3(x + 1) = 3x + 3$": "One solution"
+   },
+   "correct": {
+    "$5x + 3 = 5x + 7$": "No solution",
+    "$2x + 4 = 10$": "One solution",
+    "$3(x + 1) = 3x + 3$": "Infinitely many solutions"
+   },
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "Students who place all three under 'one solution' are transforming mechanically without interpreting the result — the a = a and a = b endings are not yet meaningful."
+  },
+  {
+   "n": 4,
+   "id": 4,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.6",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "sr",
+   "selected": null,
+   "correct": "C",
+   "isCorrect": false,
+   "answered": false,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B comes from distributing to the first term only ($6x - 4 = 2x + 8$). A comes from adding rather than subtracting $2x$. D divides $20$ by $2$ instead of $4$."
+  },
+  {
+   "n": 5,
+   "id": 5,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.3",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C ignores the notebooks entirely ($6.50 \\div 0.25$). B subtracts the price of one notebook instead of two. A uses $\\$3.00$ left over instead of $\\$3.50$."
+  },
+  {
+   "n": 6,
+   "id": 6,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.4",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "dnd",
+   "selected": {
+    "$2x + 12 = 20$": "Distributive Property",
+    "$2x = 8$": "Subtraction Property of Equality",
+    "$x = 4$": "Division Property of Equality"
+   },
+   "correct": {
+    "$2x + 12 = 20$": "Distributive Property",
+    "$2x = 8$": "Subtraction Property of Equality",
+    "$x = 4$": "Division Property of Equality"
+   },
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "This is the one item that asks students to name why a step is legal rather than perform it. Errors here often coexist with correct answers on items 4 and 5 — procedural fluency without justification."
+  },
+  {
+   "n": 7,
+   "id": 7,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.3",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B reverses the inequality — the budget is a ceiling, not a floor. D attaches the variable to the flat fee. Both indicate the student can compute but is not yet modelling the context."
+  },
+  {
+   "n": 8,
+   "id": 8,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.5",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "D",
+   "correct": "D",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B adds instead of subtracts. C multiplies by $a$ instead of dividing. Both signal that letter coefficients are being treated as objects to move rather than as numbers to undo."
+  },
+  {
+   "n": 9,
+   "id": 9,
+   "std": "8.PAR.3",
+   "obj": "8.PAR.3.6",
+   "unit": 1,
+   "domain": "PAR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C divides by 2 instead of multiplying — the most common error when undoing a coefficient of one-half. D forgets to subtract $b_{2}$ after isolating the sum."
+  },
+  {
+   "n": 10,
+   "id": 10,
+   "std": "8.PAR.4",
+   "obj": "8.PAR.4.1",
+   "unit": 2,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "C",
+   "correct": "C",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "D swaps the roles of $m$ and $b$ — the single most common slope-intercept confusion. A treats every change to an equation as a change in steepness."
+  },
+  {
+   "n": 11,
+   "id": 11,
+   "std": "8.PAR.4",
+   "obj": "8.PAR.4.2",
+   "unit": 2,
+   "domain": "PAR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "D reverses the coordinates. C reads the correct $y$ against the wrong $x$. Students who miss this are not yet treating a line as the set of all its solutions."
+  },
+  {
+   "n": 12,
+   "id": 12,
+   "std": "8.PAR.4",
+   "obj": "8.PAR.4.1",
+   "unit": 2,
+   "domain": "PAR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A swaps rate and initial value. B applies the head start to the time rather than to the amount — a genuinely thoughtful error worth discussing aloud."
+  },
+  {
+   "n": 13,
+   "id": 13,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.1",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 1,
+   "type": "sr",
+   "selected": null,
+   "correct": "C",
+   "isCorrect": false,
+   "answered": false,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A and B are the same violation in two representations; a student who rejects one but accepts the other has memorised a rule for one form only."
+  },
+  {
+   "n": 14,
+   "id": 14,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.7",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A and C both swap the rate of change with the initial value. B drops the negative — check whether the student also missed item 10."
+  },
+  {
+   "n": 15,
+   "id": 15,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.9",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "ms",
+   "selected": [
+    "A",
+    "D"
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D"
+   ],
+   "isCorrect": false,
+   "answered": true,
+   "partial": {
+    "hit": 2,
+    "miss": 0,
+    "of": 3
+   },
+   "vocabFlagged": false,
+   "why": "C mistakes a negative slope for an increasing function. E carries the sign of the slope onto the $x$-intercept, which is $+3$."
+  },
+  {
+   "n": 16,
+   "id": 16,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.4",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 3,
+   "type": "ms",
+   "selected": [
+    "A",
+    "B",
+    "C"
+   ],
+   "correct": [
+    "A",
+    "B",
+    "C"
+   ],
+   "isCorrect": true,
+   "answered": true,
+   "partial": {
+    "hit": 3,
+    "miss": 0,
+    "of": 3
+   },
+   "vocabFlagged": false,
+   "why": "Function B is $y = 3x + 3$: initial value $3$, rate of change $3$. E evaluates to $18$, not $20$. This item requires comparing across two different representations, which is what 8.FGR.5.4 actually asks for — comparing two equations is a lower demand."
+  },
+  {
+   "n": 17,
+   "id": 17,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.2",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "B",
+   "correct": "B",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "D is chosen by students who read 'not linear' as 'not slanted' — a horizontal line is still linear. Selecting A or C usually means the word 'linear' has not been attached to constant rate of change."
+  },
+  {
+   "n": 18,
+   "id": 18,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.3",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "B",
+   "correct": "B",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A and C substitute a different unit for weeks. D confuses the domain with a count of solutions. All three suggest domain is being read as a number rather than as the set of sensible inputs."
+  },
+  {
+   "n": 19,
+   "id": 19,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.6",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B drops the sign change when moving $3x$. C inverts the slope. D stops one step early — it is equivalent, but it is not yet solved for $y$, so it does not reveal the slope directly."
+  },
+  {
+   "n": 20,
+   "id": 20,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.5",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "B",
+   "correct": "B",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A misses that subtracting a negative $y_{1}$ produces a plus sign. C swaps the coordinates. D is slope-intercept form, so it is the wrong form even before checking the value."
+  },
+  {
+   "n": 21,
+   "id": 21,
+   "std": "8.FGR.5",
+   "obj": "8.FGR.5.8",
+   "unit": 2,
+   "domain": "FGR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B is the diagnostic distractor: the student reads the change in $V$ without dividing by the change in $t$ of $3$ minutes. D loses the direction of the change."
+  },
+  {
+   "n": 22,
+   "id": 22,
+   "std": "8.FGR.6",
+   "obj": "8.FGR.6.2",
+   "unit": 3,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": null,
+   "correct": "D",
+   "isCorrect": false,
+   "answered": false,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C is the trap: it comes from $9 \\times 5 + 45$ or from reading the highest nearby point instead of substituting. A subtracts. Substitution into a given model is the core of 8.FGR.6.2."
+  },
+  {
+   "n": 23,
+   "id": 23,
+   "std": "8.FGR.6",
+   "obj": "8.FGR.6.3",
+   "unit": 3,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B is a correct statement about the intercept, not the slope — the most instructive miss, because the student read the model correctly but answered the wrong question. A attaches the slope to the intercept's meaning."
+  },
+  {
+   "n": 24,
+   "id": 24,
+   "std": "8.FGR.6",
+   "obj": "8.FGR.6.1",
+   "unit": 3,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "C",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "D is the key distractor — it decreases and then increases, so it has no linear association at all. Choosing D means 'negative' is being read as 'goes down somewhere' rather than as a consistent linear trend. B has no association."
+  },
+  {
+   "n": 25,
+   "id": 25,
+   "std": "8.FGR.6",
+   "obj": "8.FGR.6.1",
+   "unit": 3,
+   "domain": "FGR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "B",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": true,
+   "why": "D reaches the right line for the wrong reason — Line 2 does not pass through the origin, and passing through the origin is not what makes a line fit. Give partial credit in discussion, not on the score. C uses a true fact about Line 1 that is irrelevant to fit; both lines have positive slope."
+  },
+  {
+   "n": 26,
+   "id": 26,
+   "std": "8.FGR.6",
+   "obj": "8.FGR.6.4",
+   "unit": 3,
+   "domain": "FGR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "C",
+   "correct": "C",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A and D are chosen by students who can compute with the model but have not considered whether the model applies. This is the reasoning 8.FGR.6.4 is built on — a correct calculation can still be an unreasonable inference."
+  },
+  {
+   "n": 27,
+   "id": 27,
+   "std": "8.FGR.7",
+   "obj": "8.FGR.7.2",
+   "unit": 4,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "dnd",
+   "selected": {
+    "The lines intersect at exactly one point": "One solution",
+    "The lines are parallel": "No solution",
+    "The lines are the same line": "Infinitely many solutions"
+   },
+   "correct": {
+    "The lines intersect at exactly one point": "One solution",
+    "The lines are parallel": "No solution",
+    "The lines are the same line": "Infinitely many solutions"
+   },
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "Pair this item with item 3: a student who can classify equations algebraically but not graphically has not yet connected the two representations."
+  },
+  {
+   "n": 28,
+   "id": 28,
+   "std": "8.FGR.7",
+   "obj": "8.FGR.7.4",
+   "unit": 4,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "C",
+   "correct": "C",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B finds the correct $x$ but substitutes into the wrong equation or arithmetic. A and D satisfy neither equation. Encourage checking the point in BOTH equations."
+  },
+  {
+   "n": 29,
+   "id": 29,
+   "std": "8.FGR.7",
+   "obj": "8.FGR.7.3",
+   "unit": 4,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C reverses the coordinates. D rounds to a lattice point that is on neither line. 8.FGR.7.3 is specifically about approximating from a graph, so an exact-looking answer is not required — a defensible read is."
+  },
+  {
+   "n": 30,
+   "id": 30,
+   "std": "8.FGR.7",
+   "obj": "8.FGR.7.4",
+   "unit": 4,
+   "domain": "FGR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C and D each satisfy the FIRST equation only — they are exactly what a student produces by guessing-and-checking against one equation. Both are worth showing the class: a solution to a system must satisfy both."
+  },
+  {
+   "n": 31,
+   "id": 31,
+   "std": "8.FGR.7",
+   "obj": "8.FGR.7.5",
+   "unit": 4,
+   "domain": "FGR",
+   "dok": 2,
+   "type": "ms",
+   "selected": [
+    "A",
+    "B",
+    "C"
+   ],
+   "correct": [
+    "A",
+    "B",
+    "C"
+   ],
+   "isCorrect": true,
+   "answered": true,
+   "partial": {
+    "hit": 3,
+    "miss": 0,
+    "of": 3
+   },
+   "vocabFlagged": false,
+   "why": "Line $q$ rewritten is $y = \\frac{2}{3}x - 3$, so $p$ and $q$ share a slope. Students who miss A did not convert from standard form. Students who select D are treating 'different equations' as 'perpendicular'."
+  },
+  {
+   "n": 32,
+   "id": 32,
+   "std": "8.FGR.7",
+   "obj": "8.FGR.7.1",
+   "unit": 4,
+   "domain": "FGR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "B",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A common error is $25 \\div 15$ or $25 \\div 10$, which yields neither option — students who land between choices usually set the monthly rates equal instead of the totals."
+  },
+  {
+   "n": 33,
+   "id": 33,
+   "std": "8.NR.1",
+   "obj": "8.NR.1.1",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A is the diagnostic distractor: students learn 'radicals are irrational' as a rule, but $\\sqrt{16} = 4$. B tests whether a repeating decimal is recognised as rational."
+  },
+  {
+   "n": 34,
+   "id": 34,
+   "std": "8.NR.1",
+   "obj": "8.NR.1.1",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "B",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A and D both treat $0.\\overline{45}$ as the terminating decimal $0.45$. The denominator of $99$ (not $100$) is the whole point of this objective."
+  },
+  {
+   "n": 35,
+   "id": 35,
+   "std": "8.NR.1",
+   "obj": "8.NR.1.2",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B comes from halving $50$ and losing the scale. Students who miss this do not have perfect squares to $100$ available as benchmarks."
+  },
+  {
+   "n": 36,
+   "id": 36,
+   "std": "8.NR.1",
+   "obj": "8.NR.1.2",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "C",
+   "correct": "C",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "$\\sqrt{11} \\approx 3.3$, so the expression is about $6.3$. Point Z is chosen by students who estimate $\\sqrt{11}$ as about $4.5$ (halving $11$ then adjusting). Point X comes from $\\sqrt{11} \\approx 2.8$."
+  },
+  {
+   "n": 37,
+   "id": 37,
+   "std": "8.NR.2",
+   "obj": "8.NR.2.1",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "D",
+   "correct": "D",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B multiplies the exponents instead of adding them. C adds correctly but loses the sign. A ignores the negative exponent entirely."
+  },
+  {
+   "n": 38,
+   "id": 38,
+   "std": "8.NR.2",
+   "obj": "8.NR.2.1",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 2,
+   "type": "ms",
+   "selected": [
+    "A",
+    "B",
+    "D"
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D"
+   ],
+   "isCorrect": true,
+   "answered": true,
+   "partial": {
+    "hit": 3,
+    "miss": 0,
+    "of": 3
+   },
+   "vocabFlagged": false,
+   "why": "A student who selects A and D but not B can apply the property symbolically without evaluating it. That gap matters: 8.NR.2.1 asks for equivalent NUMERICAL expressions."
+  },
+  {
+   "n": 39,
+   "id": 39,
+   "std": "8.NR.2",
+   "obj": "8.NR.2.2",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "B",
+   "correct": "B",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C drops the negative — but unlike a square root, a cube root of a negative number IS negative and has exactly one real value. A and D confuse the cube root with division by 3."
+  },
+  {
+   "n": 40,
+   "id": 40,
+   "std": "8.NR.2",
+   "obj": "8.NR.2.2",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 2,
+   "type": "ms",
+   "selected": [
+    "A",
+    "B"
+   ],
+   "correct": [
+    "A",
+    "B"
+   ],
+   "isCorrect": true,
+   "answered": true,
+   "partial": {
+    "hit": 2,
+    "miss": 0,
+    "of": 2
+   },
+   "vocabFlagged": false,
+   "why": "Selecting only A is the single most common response and the exact gap this item exists to catch: the ALDs place 'positive and negative solutions to $x^{2} = p$' at the Proficient level. C halves; D doubles."
+  },
+  {
+   "n": 41,
+   "id": 41,
+   "std": "8.NR.2",
+   "obj": "8.NR.2.3",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "C",
+   "correct": "C",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "Errors here are almost always place-value errors in the exponent, not division errors. Have students estimate $2 \\div 4 = 0.5$ and $10^{8} \\div 10^{5} = 10^{3}$ before computing."
+  },
+  {
+   "n": 42,
+   "id": 42,
+   "std": "8.NR.2",
+   "obj": "8.NR.2.4",
+   "unit": 5,
+   "domain": "NR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "C",
+   "correct": "A",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": true,
+   "why": "This item requires converting between decimal and scientific notation before dividing — the Distinguished-level skill in 8.NR.2.4. Wrong answers are almost always off by a power of ten, which tells you the operation was understood and the place value was not."
+  },
+  {
+   "n": 43,
+   "id": 43,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.2",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "A",
+   "correct": "B",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "C adds the legs. D forgets to take the square root — a very common slip that is worth naming out loud. A subtracts the legs."
+  },
+  {
+   "n": 44,
+   "id": 44,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.3",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "D",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A adds the horizontal and vertical legs instead of using them as legs of a right triangle. C omits the square root. B subtracts the squares rather than adding them."
+  },
+  {
+   "n": 45,
+   "id": 45,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.1",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "C",
+   "correct": "A",
+   "isCorrect": false,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B is chosen by students who know something adds but have attached it to perimeter — check whether they can state the theorem in terms of AREA, which is what the visual proof shows."
+  },
+  {
+   "n": 46,
+   "id": 46,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.1",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 2,
+   "type": "ms",
+   "selected": [
+    "A",
+    "B",
+    "D"
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D"
+   ],
+   "isCorrect": true,
+   "answered": true,
+   "partial": {
+    "hit": 3,
+    "miss": 0,
+    "of": 3
+   },
+   "vocabFlagged": false,
+   "why": "C is designed to catch pattern-matching: $6, 8$ looks like the familiar $6, 8, 10$ triple, but $36 + 64 = 100 \\ne 121$. This item tests the CONVERSE — checking a triple, not finding a side."
+  },
+  {
+   "n": 47,
+   "id": 47,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.4",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 1,
+   "type": "sr",
+   "selected": "C",
+   "correct": "C",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A forgets to square the radius. D doubles, usually from confusing the volume formula with a surface-area formula. Both indicate formula recall, not conceptual, difficulty."
+  },
+  {
+   "n": 48,
+   "id": 48,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.4",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 2,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B omits the factor of $\\frac{4}{3}$. C uses $r^{2}$ instead of $r^{3}$ — that is an area formula applied to a volume. D multiplies by $4$ but never divides by $3$."
+  },
+  {
+   "n": 49,
+   "id": 49,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.2",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "A",
+   "correct": "A",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "B is the diagnostic distractor — it is the diagonal of the BASE only ($\\sqrt{144 + 81} = 15$), meaning the student applied the theorem once instead of twice. D adds the three dimensions."
+  },
+  {
+   "n": 50,
+   "id": 50,
+   "std": "8.GSR.8",
+   "obj": "8.GSR.8.4",
+   "unit": 6,
+   "domain": "GSR",
+   "dok": 3,
+   "type": "sr",
+   "selected": "B",
+   "correct": "B",
+   "isCorrect": true,
+   "answered": true,
+   "partial": null,
+   "vocabFlagged": false,
+   "why": "A is the key distractor: the student substituted the SLANT height of 10 for the height instead of finding $h = 8$ first. C omits the factor of $\\frac{1}{3}$. This is the most demanding item on the form — it requires two standards in sequence."
+  }
+ ]
+}

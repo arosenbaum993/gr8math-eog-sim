@@ -1982,8 +1982,14 @@ function bandFor(pct) { return BANDS.find(b => pct >= b.min); }
 const STORAGE_KEY = "gr8-eog-sim-v2";
 
 /* Replace with your own Apps Script Web App URL if you redeploy it.
-   Set to "" to disable submission entirely and rely on the CSV export. */
+   Set to "" to disable submission entirely and rely on the CSV export.
+   The receiving script lives in apps-script/Code.gs. */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTIp8i-jLns_7P7SsPKm64jtpv1_0_Lpu_nSTMFGFJTjCM_TvH6CjL42lHYHmgZyVe/exec";
+
+/* Optional spam guard. If set, it must match SHARED_SECRET in apps-script/Code.gs.
+   This is not real security — the value ships in the page source and anyone who
+   views source can read it. It deters casual junk posts, nothing more. */
+const SUBMIT_SECRET = "";
 
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -3129,6 +3135,7 @@ function submitToSheets(results) {
     timeMinutes: results.elapsedMin,
     answers: results.answerLog
   };
+  if (SUBMIT_SECRET) payload.secret = SUBMIT_SECRET;
 
   fetch(SCRIPT_URL, {
     method: "POST",
